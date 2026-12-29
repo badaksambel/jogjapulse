@@ -9,5 +9,6 @@ geopandas==1.1.4
 shapely==2.1.2
 pyproj==3.8.0
 pyogrio==0.13.0
+s2sphere==0.2.5     # release/make_s2_centres.py, release/quality_flags.py, validation/contribution_numbers.py
 # Optional, interactive maps only (not used for the article figures):
 # folium==0.20.0

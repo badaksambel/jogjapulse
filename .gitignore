@@ -3,3 +3,7 @@ __pycache__/
 *.pyc
 .DS_Store
 sample_run/
+
+# internal classification outputs with exact site and centre counts: not distributed (flags/README.md)
+release/data/quality_points.csv
+release/data/s2_vendor_centres.csv

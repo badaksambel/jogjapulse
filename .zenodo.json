@@ -1,6 +1,7 @@
 {
   "title": "JogjaPulse: processing code and synthetic data",
   "upload_type": "software",
+  "version": "1.2",
   "description": "Processing, validation and figure code of the JogjaPulse aggregated mobility dataset for the Special Region of Yogyakarta, Indonesia (December 2021 to April 2022), with synthetic pings on which the whole pipeline runs on a laptop.",
   "creators": [
     {
@@ -30,6 +31,10 @@
     {
       "name": "Miller, Oliver",
       "affiliation": "Ilum.cloud"
+    },
+    {
+      "name": "Raróg, Kamil",
+      "affiliation": "Telcobrain, Washington, DC, United States"
     }
   ],
   "license": "gpl-3.0-only",
@@ -43,7 +48,7 @@
   ],
   "related_identifiers": [
     {
-      "identifier": "10.5281/zenodo.24333942",
+      "identifier": "10.5281/zenodo.25721296",
       "relation": "compiles",
       "resource_type": "dataset",
       "scheme": "doi"
