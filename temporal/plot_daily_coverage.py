@@ -15,7 +15,8 @@ from matplotlib.ticker import FixedLocator, FuncFormatter, NullLocator
 # Log y-axes keep the post-February months readable; set False for the linear version
 LOG_SCALE = True
 
-CSV_PATH = fig_path("temporal_daily.csv")
+# Figure 2 describes all source pings, before removal of the default coordinates
+CSV_PATH = fig_path("temporal_daily_raw.csv")
 SUFFIX = "_log" if LOG_SCALE else ""
 OUTPUT_PNG = fig_path(f"daily_pings_users_coverage{SUFFIX}.png")
 OUTPUT_PDF = fig_path(f"daily_pings_users_coverage{SUFFIX}.pdf")

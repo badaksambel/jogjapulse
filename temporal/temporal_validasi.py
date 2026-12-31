@@ -6,13 +6,13 @@ import sys
 
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "release"))
 from paths import fig_path  # noqa: E402
-from source_data import get_spark, raw_pings  # noqa: E402
+from source_data import get_spark, load_pings, raw_pings  # noqa: E402
 from pyspark.sql import functions as F
 from pyspark.sql import Window
 
 spark = get_spark("temporal_validasi")  # Spark Connect or local; session time zone checked (release/source_data.py)
 
-df_filtered = raw_pings(spark)
+df_filtered = load_pings(spark)  # cleaned pings: default coordinates removed
 df_geo = df_filtered.withColumn("geom", F.expr("ST_Point(longitude, latitude)"))
 
 # Cache versi df_filtered yang sudah ditambah kolom turunan, karena dipakai berkali-kali di bawah
@@ -44,6 +44,14 @@ daily_stats = (
 
 daily_stats.show(30, truncate=False)
 daily_pd = daily_stats.toPandas()  # aman, cuma ~270 baris (9 bulan)
+
+# Total harian dari semua ping sumber (termasuk koordinat default), hanya untuk Gambar 2
+daily_raw_pd = (
+    raw_pings(spark).groupBy(F.to_date("datetime").alias("date"))
+    .agg(F.count("*").alias("n_pings"), F.countDistinct("maid").alias("n_unique_users"))
+    .orderBy("date")
+    .toPandas()
+)
 
 # ============================================================
 # 2. POLA HARI-DALAM-MINGGU — weekday vs weekend
@@ -112,6 +120,7 @@ daily_anomaly_pd = daily_anomaly.toPandas()
 # ============================================================
 outputs = {
     "temporal_daily.csv": daily_pd,
+    "temporal_daily_raw.csv": daily_raw_pd,
     "temporal_dow.csv": dow_pd,
     "temporal_hourly.csv": hourly_pd,
     "temporal_daily_anomaly.csv": daily_anomaly_pd,

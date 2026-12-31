@@ -11,13 +11,13 @@ import sys
 
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "release"))
 from paths import fig_path  # noqa: E402
-from source_data import get_spark, raw_pings  # noqa: E402
+from source_data import get_spark, load_pings  # noqa: E402
 from pyspark.sql import functions as F
 
 spark = get_spark("temporal_date_hour")  # Spark Connect or local; session time zone checked (release/source_data.py)
 
 # datetime is WIB wall-clock time; the session time zone stays UTC (do not change it)
-df = raw_pings(spark)
+df = load_pings(spark)  # cleaned pings: default coordinates removed
 out = (
     df.withColumn("date", F.to_date("datetime"))
     .withColumn("hour", F.hour("datetime"))
