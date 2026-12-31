@@ -33,6 +33,9 @@ step "$SPARK_PY" validation/device_intermittency_stats.py
 step "$SPARK_PY" release/check_home_location.py
 step "$SPARK_PY" validation/coarse_sensitivity.py
 step "$SPARK_PY" validation_od/od_hotspot_sensitivity.py
+step "$SPARK_PY" release/classify_locations.py
+step "$SPARK_PY" validation/inject_artefacts.py
+step "$SPARK_PY" validation/test_location_quality.py
 
 # Validation and figures (pandas): Figure 2-6 of the article, on the sample
 step "$PY" release/validate_tier1.py
@@ -45,5 +48,8 @@ step "$PY" validation_od/plot_od_validation.py
 step "$PY" validation_od/od_censoring_sensitivity.py
 step "$PY" validation/coarse_sensitivity_analysis.py
 step "$PY" validation_od/od_hotspot_sensitivity_analysis.py
+step "$PY" validation/behaviour_checks.py
+step "$PY" validation/panel_regimes.py
+step "$PY" privacy/cross_product_check.py
 
 echo "Done: outputs in sample_run/output/, figures in sample_run/figures/"

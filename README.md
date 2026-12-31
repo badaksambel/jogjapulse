@@ -6,7 +6,9 @@ Processing, validation and figure code of the JogjaPulse dataset (aggregated mob
 Region of Yogyakarta, Indonesia, December 2021 to April 2022). The device-level source data cannot be
 shared, so the repository includes synthetic pings on which the whole pipeline runs on a laptop.
 
-- Dataset (version 1.1): https://doi.org/10.5281/zenodo.24333942
+- Dataset (version 1.2): https://doi.org/10.5281/zenodo.25721296. Its product files are those of version 1.1
+  (https://doi.org/10.5281/zenodo.24333942). It adds quality flags (`flags/`), produced by the coordinate-signature
+  scripts listed below
 - Code, all versions: https://doi.org/10.5281/zenodo.23244139
 
 By default the scripts use a local Spark session, read the synthetic data and write to `sample_run/`.
@@ -110,6 +112,9 @@ All optional, as environment variables:
 | Observation intermittency | `validation/device_intermittency_stats.py` | Background |
 | Earlier home definition (20:00-07:59, dataset v1.0) | `release/home_location_legacy.py`, `release/check_home_location.py` | Robustness check |
 | Default-coordinate sensitivity | `validation/coarse_sensitivity.py`, `validation/coarse_sensitivity_analysis.py`, `validation_od/od_hotspot_sensitivity.py`, `validation_od/od_hotspot_sensitivity_analysis.py` | Dataset README, limitation 9 |
+| Coordinate signatures and quality flags (version 1.2) | `release/location_quality.py`, `release/classify_locations.py`, `release/make_s2_centres.py`, `release/class_mix_kapanewon.py`, `release/quality_flags.py`, `privacy/flags_check.py`, and in `validation/`: `apply_site_support.py`, `review_checks.py`, `site_device_weights.py`, `class_mix_source.py`, `displacement_profile.py`, `effective_resolution.py`, `uncertainty_table.py`, `separation_support.py`, `s2_radial_profile.py`, `s2_radial_cells.py`, `s2_radial_placebo.py`, `binary_lattice.py`, `excess_small_sites.py`, `cross_count.py`, `trust_layer.py`, `behaviour_checks.py`, `home_transitions.py`, `table3_transitions.py`, `product_effects.py`, `plot_location_quality.py`, `contribution_numbers.py` | Methods (Coordinate signatures and support grades), Tables 2-3, Figure 7. Procedure, settings and order are in `flags/README.md` of the dataset, the runs in `release/runs_manifest.csv` |
+| Tests of the signature classes | `validation/inject_artefacts.py`, `validation/test_location_quality.py` (synthetic data with known classes) | Methods |
+| Panel changes and disclosure checks | `release/panel_calendar.py`, `validation/panel_regimes.py`, `privacy/cross_product_check.py` | Usage Notes, Privacy |
 
 Input data in `release/data/`: kalurahan boundaries from Geoportal DIY (2023), the 78 kapanewon
 polygons derived from them, BPS population per kapanewon, the list of removed default coordinates,
@@ -119,7 +124,7 @@ the censoring statistics obtained on the source data.
 ## Citation
 
 Please cite the archived code (https://doi.org/10.5281/zenodo.23244139) and the dataset
-(https://doi.org/10.5281/zenodo.24333942).
+(https://doi.org/10.5281/zenodo.25721296).
 
 ## License
 

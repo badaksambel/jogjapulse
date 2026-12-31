@@ -37,6 +37,7 @@ pings = (
         F.hour("datetime").alias("hour"),
         F.floor(F.expr("ST_X(utm)") / CELL_M).cast("int").alias("cell_e"),
         F.floor(F.expr("ST_Y(utm)") / CELL_M).cast("int").alias("cell_n"),
+        "grid_ok",  # fit for the 500 m grid (always true with the default filter, see source_data.load_pings)
     )
     .cache()
 )
@@ -47,7 +48,7 @@ print(f"pings: {n_raw:,} raw, {n_kept:,} after removing default points, {n_diy:,
 # A. Presence per 500 m cell per day
 # ============================================================
 cell_day = (
-    pings.groupBy("cell_e", "cell_n", "date")
+    pings.filter(F.col("grid_ok")).groupBy("cell_e", "cell_n", "date")
     .agg(F.countDistinct("maid").alias("n_maids"))
     .cache()
 )
